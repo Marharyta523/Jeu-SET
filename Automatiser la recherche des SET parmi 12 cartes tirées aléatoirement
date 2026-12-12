@@ -31,7 +31,8 @@ def un_set(carte1, carte2, carte3):
 
     for i in range(4):
 
-        somme = (carte1[1][i] + carte2[1][i] + carte3[1][i]) % 3
+        somme = (carte1[1][i] + carte2[1][i] + carte3[1][i]) % 3 // chaque caractéristique d'un SET doit être soit identique sur les trois cartes, soit différente sur les trois cartes 
+Si le reste est égal à 0, la caractéristique respecte la règle. Si le reste est différent de 0, les trois cartes ne forment pas un SET.
 
         if somme != 0:
             return False
