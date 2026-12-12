@@ -1,0 +1,51 @@
+import random
+from itertools import combinations
+
+couleurs = [0, 1, 2]
+formes = [3, 4, 5]
+remplissages = [6, 7, 8]
+symboles = [11, 22, 33]
+
+cartes = []
+
+for a in range(3):
+    for b in range(3):
+        for c in range(3):
+            for d in range(3):
+
+                numero = str(couleurs[a]) + str(formes[b]) + str(remplissages[c]) + str(symboles[d])
+                caracteristiques = (a, b, c, d)
+
+                cartes.append((numero, caracteristiques))
+
+print("Nombre total de cartes :", len(cartes))
+
+tirage = random.sample(cartes, 12)
+
+print("Les 12 cartes selectionnees :")
+
+for carte in tirage:
+    print(carte[0])
+
+def un_set(carte1, carte2, carte3):
+
+    for i in range(4):
+
+        somme = (carte1[1][i] + carte2[1][i] + carte3[1][i]) % 3
+
+        if somme != 0:
+            return False
+
+    return True
+
+sets = []
+
+for groupe in combinations(tirage, 3):
+
+    if un_set(groupe[0], groupe[1], groupe[2]):
+        sets.append(groupe)
+
+print("Nombre de SET trouves :", len(sets))
+
+for groupe in sets:
+    print(groupe[0][0], groupe[1][0], groupe[2][0])
