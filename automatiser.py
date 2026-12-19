@@ -10,7 +10,7 @@ cartes = []
 total_set = 0
 nb_jeu_execute = 0
 
-for i in range(0, 100):
+for i in range(0, 100000):
     for a in range(3):
         for b in range(3):
             for c in range(3):
