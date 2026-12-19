@@ -15,6 +15,20 @@ const nombre = [_]i16{ 9, 10, -1 };
 var total_set: u8 = 0;
 var nb_jeu_execute: u8 = 0;
 
+pub fn un_set(carte1:i32, carte2:i32, carte3:i32) void{
+    
+    for (0..4) |i|{
+    
+        const somme:i32 = (carte1[1][i] + carte2[1][i] + carte3[1][i]);
+        std.debug.print("s : ", .{somme});
+    }
+
+}
+
+
+
+
+
 pub fn main() !void {
     var gpa: std.heap.DebugAllocator(.{}) = .init;
     defer _ = gpa.deinit();
@@ -64,20 +78,11 @@ pub fn main() !void {
     const tirage = cartes.items[0..12];
 
     for (tirage) |carte| {
-    std.debug.print("{s}\n", .{carte.numero});
+        std.debug.print("{s}\n", .{carte.numero});
     }
+        
 
     
-
-
-
-
-
-
-
-
-
-
 
 
 
